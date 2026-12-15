@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-port-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiPort",
+  "ontologySha256": "6e37bfc905de89a141549f5baefab727657a9f60996e38c34fb03840a8b28842",
+  "ontologyMetadataSha256": "bc6ab9d1cebba4b78f991b0b6991d9f824a1dd694b0e75bb748001a8ac2dc851",
+  "sdkTreeSha256": "dde877925d3f734e080da2b998a982c426111132753074c925bd1604c37cec71",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1db3818f483019a5bcbd3710272c6af045596c8f3e160984aad7fda073bce568"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "75f6615507573d1dbfa5ad690cc04d567dc11cb4d6c50b613a6633c2c9883c84"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "994e8110a4660cd516ff6bd6bdbe5f72ddfe706ef2600d8bcffc3721fe6e03f8"
+    },
+    {
+      "path": "sdk/ontology/actions/approveOperatorRunbook.ts",
+      "sha256": "e7a6d753535400d198e99129b47811b056d2f00c9bea540273bd3b7493373151"
+    },
+    {
+      "path": "sdk/ontology/actions/compileClojurescriptBuild.ts",
+      "sha256": "691c65d467d0c899694bc0ba2b723941723f8fdb4a75e70461b6156e0dcfc66b"
+    },
+    {
+      "path": "sdk/ontology/actions/deployToEnvironment.ts",
+      "sha256": "4565aa57332da7953b25d5c5d0821a78b495b415e5aea25f92d4b1f89e7ca450"
+    },
+    {
+      "path": "sdk/ontology/actions/enableXrpcProxy.ts",
+      "sha256": "9aa710d92a349a1c8f8868e4ce18708c8e2b7cbae17e06fdb9d443aac5463863"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionPortInfra.ts",
+      "sha256": "3071d558210cba06b5da2cba68996cb29c0207df2988e397e89c8150d2671452"
+    },
+    {
+      "path": "sdk/ontology/actions/validateKotobaSpec.ts",
+      "sha256": "0bd382c0b406154f8756e3ca04f6de7c104987350a7ec1acb905f4f60c9970c2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a4223105a00a24291142b89d4c4a01b0365a2b1f280e426db2298f2add4b456b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ab26431c342ad4acc19fea9cfa2cd87dd97afc8b1bc57d41ef566e890b641d67"
+    },
+    {
+      "path": "sdk/ontology/objects/ClojureScriptBuild.ts",
+      "sha256": "f960e5231f615ec283c801225088013f9521ba3ea030c52bb0971e127f5c645c"
+    },
+    {
+      "path": "sdk/ontology/objects/DeploymentEnvironment.ts",
+      "sha256": "5448497fd05c99810ee1b5b0e7b3b1d5083ef994f833e653fbfbba7e1e37bc8a"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaSpec.ts",
+      "sha256": "5caa33624fa728f45e038b2661a6a83996be67ff5a9c820652e3b91e50eb1956"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorRunbook.ts",
+      "sha256": "e1cbdd254b0f26548adf79a6d2b5892619c6cfe23a2b708b7c1111d5d01d2183"
+    },
+    {
+      "path": "sdk/ontology/objects/PortInfrastructure.ts",
+      "sha256": "855d15ea21d3df2e85154edb694696817d3ef6eb6ba5d9b19f8ee7adedd0eccf"
+    },
+    {
+      "path": "sdk/ontology/objects/XrpcProxyService.ts",
+      "sha256": "4f9cf625595aec3433c11ab32d60c04c983b47090990be8753ab4611ff61e7b5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

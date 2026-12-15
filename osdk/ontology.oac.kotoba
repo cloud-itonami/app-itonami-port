@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-port
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-port")
+  (:iri-base "https://itonami.cloud/ns/itonami-port#")
+
+  (class :itonami-port/PortInfrastructure
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-port/DomainGovernedArtifact])
+    (:primary-key :itonami-port/entityId)
+    (:required [:itonami-port/entityId :itonami-port/infraTier :itonami-port/regionCode :itonami-port/capacityUnits :itonami-port/isActive :itonami-port/lastProvisionedAt])
+    (:invariant "Every PortInfrastructure must be governed by exactly one active KotobaSpec; no infrastructure may exist without a governing specification.")
+    (:meaning "governance"))
+
+  (class :itonami-port/XrpcProxyService
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-port/DomainGovernedArtifact])
+    (:primary-key :itonami-port/entityId)
+    (:required [:itonami-port/entityId :itonami-port/proxyEndpoint :itonami-port/allowedMethods :itonami-port/rateLimitPerMinute :itonami-port/isProxyEnabled :itonami-port/lastHealthCheckAt])
+    (:invariant "An XrpcProxyService must only proxy requests to ClojureScriptBuild artifacts that are deployed in the same DeploymentEnvironment as the prox")
+    (:meaning "security"))
+
+  (class :itonami-port/ClojureScriptBuild
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-port/DomainGovernedArtifact])
+    (:primary-key :itonami-port/entityId)
+    (:required [:itonami-port/entityId :itonami-port/buildId :itonami-port/outputFormat :itonami-port/bundleSizeBytes :itonami-port/isProduction :itonami-port/compiledAt])
+    (:invariant "A ClojureScriptBuild may only be deployed to DeploymentEnvironments whose environmentName matches the build's isProduction flag (production")
+    (:meaning "deployment"))
+
+  (class :itonami-port/DeploymentEnvironment
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-port/DomainGovernedArtifact])
+    (:primary-key :itonami-port/entityId)
+    (:required [:itonami-port/entityId :itonami-port/environmentName :itonami-port/wranglerAccount :itonami-port/workerName :itonami-port/isLive :itonami-port/lastDeployedAt])
+    (:invariant "A DeploymentEnvironment cannot receive a new deployment unless at least one OperatorRunbook with isApproved=true is associated with it.")
+    (:meaning "operational-safety"))
+
+  (class :itonami-port/KotobaSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-port/DomainGovernedArtifact])
+    (:primary-key :itonami-port/entityId)
+    (:required [:itonami-port/entityId :itonami-port/specVersion :itonami-port/conceptCount :itonami-port/isLocked :itonami-port/validatedAt])
+    (:invariant "Once a KotobaSpec has isLocked=true, no further modifications to its conceptCount or specVersion are permitted.")
+    (:meaning "governance"))
+
+  (class :itonami-port/OperatorRunbook
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-port/DomainGovernedArtifact])
+    (:primary-key :itonami-port/entityId)
+    (:required [:itonami-port/entityId :itonami-port/runbookTitle :itonami-port/procedureCount :itonami-port/isApproved :itonami-port/lastReviewedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Represents an operator-facing runbook document providing operational procedures for the Itonami port platform."))
+
+  (relation :itonami-port/hostsXrpcProxy
+    (:from :itonami-port/PortInfrastructure)
+    (:to :itonami-port/XrpcProxyService)
+    (:foreign-key :itonami-port/entityId))
+
+  (relation :itonami-port/deploysToEnvironment
+    (:from :itonami-port/ClojureScriptBuild)
+    (:to :itonami-port/DeploymentEnvironment)
+    (:foreign-key :itonami-port/entityId))
+
+  (relation :itonami-port/governedByKotobaSpec
+    (:from :itonami-port/PortInfrastructure)
+    (:to :itonami-port/KotobaSpec)
+    (:foreign-key :itonami-port/entityId))
+
+  (relation :itonami-port/documentedByRunbook
+    (:from :itonami-port/DeploymentEnvironment)
+    (:to :itonami-port/OperatorRunbook)
+    (:foreign-key :itonami-port/entityId))
+
+  (relation :itonami-port/proxiesForBuild
+    (:from :itonami-port/XrpcProxyService)
+    (:to :itonami-port/ClojureScriptBuild)
+    (:foreign-key :itonami-port/entityId))
+
+  (action :itonami-port/provision-port-infra
+    (:target :itonami-port/PortInfrastructure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Provisions a new port infrastructure resource with specified tier, region, and capacity allocations."))
+
+  (action :itonami-port/enable-xrpc-proxy
+    (:target :itonami-port/XrpcProxyService)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or disables the XRPC proxy service and updates the rate limit configuration."))
+
+  (action :itonami-port/compile-clojurescript-build
+    (:target :itonami-port/ClojureScriptBuild)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a shadow-cljs compilation for the Itonami port frontend and records the build artifact."))
+
+  (action :itonami-port/deploy-to-environment
+    (:target :itonami-port/DeploymentEnvironment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a deployment of the latest ClojureScript build to the specified Wrangler environment."))
+
+  (action :itonami-port/validate-kotoba-spec
+    (:target :itonami-port/KotobaSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs validation checks on the Kotoba S-form specification and updates the validatedAt timestamp."))
+
+  (action :itonami-port/approve-operator-runbook
+    (:target :itonami-port/OperatorRunbook)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an operator runbook as approved for operational use and records the approval timestamp."))
+
+)
