@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ClojureScriptBuild } from './ClojureScriptBuild.js';
 import type { XrpcProxyService } from './XrpcProxyService.js';
 import type { KotobaSpec } from './KotobaSpec.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +21,35 @@ import type {
 
 export namespace PortInfrastructure {
   export type PropertyKeys =
-    | 'capacityUnits'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'infraTier'
-    | 'isActive'
-    | 'lastProvisionedAt'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
     | 'regionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wranglerWorkerName';
 
   export interface Links {
+    readonly builds: ClojureScriptBuild.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly governingSpecs: KotobaSpec.ObjectSet;
-    readonly hostedProxyServices: XrpcProxyService.ObjectSet;
+    readonly proxyServices: XrpcProxyService.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityUnits'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityUnits: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +83,27 @@ export namespace PortInfrastructure {
     /**
      *   property status: active
      *
-     *   display name: 'InfraTier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly infraTier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'ProvisionedAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastProvisionedAt'
-     */
-    readonly lastProvisionedAt: $PropType['timestamp'] | undefined;
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegionCode'
      */
     readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +116,12 @@ export namespace PortInfrastructure {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WranglerWorkerName'
+     */
+    readonly wranglerWorkerName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +152,7 @@ export interface PortInfrastructure extends $ObjectTypeDefinition {
     strictProps: PortInfrastructure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PortInfrastructure';
-    description: 'Represents the foundational infrastructure layer for the Itonami port application, including compute, storage, and networking resources.';
+    description: 'Represents the provisioned cloud infrastructure backing the Itonami port application, including Wrangler workers, KV namespaces, and networking.';
     displayName: 'Port Infrastructure';
     icon: {
       type: 'blueprint';
@@ -148,14 +161,17 @@ export interface PortInfrastructure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      builds: $ObjectMetadata.Link<ClojureScriptBuild, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       governingSpecs: $ObjectMetadata.Link<KotobaSpec, true>;
-      hostedProxyServices: $ObjectMetadata.Link<XrpcProxyService, true>;
+      proxyServices: $ObjectMetadata.Link<XrpcProxyService, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +180,9 @@ export interface PortInfrastructure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityUnits'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +216,27 @@ export interface PortInfrastructure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InfraTier'
+       *   display name: 'OntologyVerificationState'
        */
-      infraTier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'ProvisionedAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastProvisionedAt'
-       */
-      lastProvisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegionCode'
        */
       regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +249,12 @@ export interface PortInfrastructure extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WranglerWorkerName'
+       */
+      wranglerWorkerName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PortInfrastructure';
     status: 'ACTIVE';

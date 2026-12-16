@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateKotobaSpec {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     conceptCount: {
       displayName: 'ConceptCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     createdAt: {
@@ -47,14 +53,20 @@ export namespace validateKotobaSpec {
       nullable: false;
       type: 'string';
     };
-    isLocked: {
-      displayName: 'IsLocked';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    specVersion: {
-      displayName: 'SpecVersion';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    specDigest: {
+      displayName: 'SpecDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -68,7 +80,7 @@ export namespace validateKotobaSpec {
     validatedAt: {
       displayName: 'ValidatedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     validationDigest: {
@@ -77,13 +89,21 @@ export namespace validateKotobaSpec {
       nullable: false;
       type: 'string';
     };
+    validationPassed: {
+      displayName: 'ValidationPassed';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Runs validation checks on the Kotoba S-form specification and updates the validatedAt timestamp.
+   * Runs Kotoba S-form validation against the OaC specification and records the result.
    */
   export interface Params {
-    readonly conceptCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,21 +115,25 @@ export namespace validateKotobaSpec {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLocked: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly specVersion: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly specDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly validatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly validatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly validationPassed: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs validation checks on the Kotoba S-form specification and updates the validatedAt timestamp.
+     * Runs Kotoba S-form validation against the OaC specification and records the result.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateKotobaSpec.Params,
@@ -124,29 +148,32 @@ export namespace validateKotobaSpec {
 }
 
 /**
- * Runs validation checks on the Kotoba S-form specification and updates the validatedAt timestamp.
+ * Runs Kotoba S-form validation against the OaC specification and records the result.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} conceptCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [conceptCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isLocked
- * @param {ActionParam.PrimitiveType<"string">} specVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} specDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [validatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} validatedAt
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} validationPassed
  */
 export interface validateKotobaSpec extends ActionDefinition<validateKotobaSpec.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateKotobaSpec';
-    description: 'Runs validation checks on the Kotoba S-form specification and updates the validatedAt timestamp.';
-    displayName: 'Validate Kotoba Specification';
+    description: 'Runs Kotoba S-form validation against the OaC specification and records the result.';
+    displayName: 'Validate Kotoba Spec';
     modifiedEntities: {
       KotobaSpec: {
         created: true;

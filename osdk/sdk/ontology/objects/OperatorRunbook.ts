@@ -17,14 +17,17 @@ import type {
 
 export namespace OperatorRunbook {
   export type PropertyKeys =
+    | 'approvedAt'
+    | 'approvedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'lastReviewedAt'
-    | 'procedureCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'runbookTitle'
     | 'updatedAt'
     | 'validationDigest';
@@ -34,6 +37,24 @@ export namespace OperatorRunbook {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedBy'
+     */
+    readonly approvedBy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +94,15 @@ export namespace OperatorRunbook {
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcedureCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly procedureCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface OperatorRunbook extends $ObjectTypeDefinition {
     strictProps: OperatorRunbook.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OperatorRunbook';
-    description: 'Represents an operator-facing runbook document providing operational procedures for the Itonami port platform.';
+    description: 'Documents the approved operational procedures for managing the port infrastructure lifecycle.';
     displayName: 'Operator Runbook';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface OperatorRunbook extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       documentedEnvironments: $ObjectMetadata.Link<DeploymentEnvironment, false>;
@@ -151,6 +172,24 @@ export interface OperatorRunbook extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedBy'
+       */
+      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +229,15 @@ export interface OperatorRunbook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcedureCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      procedureCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

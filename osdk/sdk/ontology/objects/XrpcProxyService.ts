@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PortInfrastructure } from './PortInfrastructure.js';
-import type { ClojureScriptBuild } from './ClojureScriptBuild.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,38 @@ import type {
 
 export namespace XrpcProxyService {
   export type PropertyKeys =
-    | 'allowedMethods'
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProxyEnabled'
-    | 'lastHealthCheckAt'
-    | 'proxyEndpoint'
-    | 'rateLimitPerMinute'
+    | 'ontologyVerificationState'
+    | 'proxyEnabled'
+    | 'repositoryAnchorId'
+    | 'requestTimeoutMs'
     | 'updatedAt'
+    | 'upstreamEndpoint'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostingInfrastructure: $SingleLinkAccessor<PortInfrastructure>;
-    readonly servedBuilds: ClojureScriptBuild.ObjectSet;
+    readonly routingInfrastructure: $SingleLinkAccessor<PortInfrastructure>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowedMethods'
+     *   display name: 'ActivatedAt'
      */
-    readonly allowedMethods: $PropType['string'] | undefined;
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,33 +82,39 @@ export namespace XrpcProxyService {
     /**
      *   property status: active
      *
-     *   display name: 'IsProxyEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isProxyEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheckAt'
+     *   display name: 'ProxyEnabled'
      */
-    readonly lastHealthCheckAt: $PropType['timestamp'] | undefined;
+    readonly proxyEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProxyEndpoint'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proxyEndpoint: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RateLimitPerMinute'
+     *   display name: 'RequestTimeoutMs'
      */
-    readonly rateLimitPerMinute: $PropType['integer'] | undefined;
+    readonly requestTimeoutMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpstreamEndpoint'
+     */
+    readonly upstreamEndpoint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface XrpcProxyService extends $ObjectTypeDefinition {
     strictProps: XrpcProxyService.StrictProps;
     requiredProps: 'entityId';
     apiName: 'XrpcProxyService';
-    description: 'Represents the XRPC proxy layer that mediates AT Protocol API calls for the Itonami port application.';
+    description: 'Represents the XRPC proxy layer that mediates AT Protocol calls from the port frontend.';
     displayName: 'XRPC Proxy Service';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface XrpcProxyService extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingInfrastructure: $ObjectMetadata.Link<PortInfrastructure, false>;
-      servedBuilds: $ObjectMetadata.Link<ClojureScriptBuild, true>;
+      routingInfrastructure: $ObjectMetadata.Link<PortInfrastructure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +175,15 @@ export interface XrpcProxyService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllowedMethods'
+       *   display name: 'ActivatedAt'
        */
-      allowedMethods: $PropertyDef<'string', 'nullable', 'single'>;
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +217,39 @@ export interface XrpcProxyService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProxyEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      isProxyEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheckAt'
+       *   display name: 'ProxyEnabled'
        */
-      lastHealthCheckAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      proxyEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProxyEndpoint'
+       *   display name: 'RepositoryAnchorId'
        */
-      proxyEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RateLimitPerMinute'
+       *   display name: 'RequestTimeoutMs'
        */
-      rateLimitPerMinute: $PropertyDef<'integer', 'nullable', 'single'>;
+      requestTimeoutMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpstreamEndpoint'
+       */
+      upstreamEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

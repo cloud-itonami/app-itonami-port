@@ -17,23 +17,32 @@ import type {
 
 export namespace KotobaSpec {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'conceptCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLocked'
-    | 'specVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specDigest'
     | 'updatedAt'
     | 'validatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'validationPassed';
 
   export interface Links {
-    readonly governedInfrastructures: $SingleLinkAccessor<PortInfrastructure>;
+    readonly governedArtifacts: $SingleLinkAccessor<PortInfrastructure>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +82,21 @@ export namespace KotobaSpec {
     /**
      *   property status: active
      *
-     *   display name: 'IsLocked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLocked: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecDigest'
+     */
+    readonly specDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +115,12 @@ export namespace KotobaSpec {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationPassed'
+     */
+    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,8 +151,8 @@ export interface KotobaSpec extends $ObjectTypeDefinition {
     strictProps: KotobaSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaSpec';
-    description: 'Represents a Kotoba S-form specification artifact used to define domain governance and ontology constraints for the Itonami port application.';
-    displayName: 'Kotoba Specification';
+    description: 'Encapsulates the Kotoba S-form ontology specification (OaC) governing domain governance artifacts.';
+    displayName: 'Kotoba S-form Specification';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface KotobaSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedInfrastructures: $ObjectMetadata.Link<PortInfrastructure, false>;
+      governedArtifacts: $ObjectMetadata.Link<PortInfrastructure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +217,21 @@ export interface KotobaSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLocked'
+       *   display name: 'OntologyVerificationState'
        */
-      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      specVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecDigest'
+       */
+      specDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +250,12 @@ export interface KotobaSpec extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationPassed'
+       */
+      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaSpec';
     status: 'ACTIVE';

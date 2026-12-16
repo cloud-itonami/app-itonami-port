@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ClojureScriptBuild,
   DeploymentEnvironment,
+  RepositoryAnchor,
   KotobaSpec,
+  SekaiShushuDomain,
   OperatorRunbook,
   PortInfrastructure,
   XrpcProxyService,

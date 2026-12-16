@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enableXrpcProxy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allowedMethods: {
-      displayName: 'AllowedMethods';
+    activatedAt: {
+      displayName: 'ActivatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,26 +53,26 @@ export namespace enableXrpcProxy {
       nullable: false;
       type: 'string';
     };
-    isProxyEnabled: {
-      displayName: 'IsProxyEnabled';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    lastHealthCheckAt: {
-      displayName: 'LastHealthCheckAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    proxyEndpoint: {
-      displayName: 'ProxyEndpoint';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    rateLimitPerMinute: {
-      displayName: 'RateLimitPerMinute';
+    proxyEnabled: {
+      displayName: 'ProxyEnabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestTimeoutMs: {
+      displayName: 'RequestTimeoutMs';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -77,6 +83,12 @@ export namespace enableXrpcProxy {
       nullable: true;
       type: 'timestamp';
     };
+    upstreamEndpoint: {
+      displayName: 'UpstreamEndpoint';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -86,10 +98,12 @@ export namespace enableXrpcProxy {
   };
 
   /**
-   * Enables or disables the XRPC proxy service and updates the rate limit configuration.
+   * Activates the XRPC proxy service for AT Protocol request mediation.
    */
   export interface Params {
-    readonly allowedMethods: ActionParam.PrimitiveType<'string'>;
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,15 +115,17 @@ export namespace enableXrpcProxy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isProxyEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastHealthCheckAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly proxyEnabled: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly proxyEndpoint: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rateLimitPerMinute: ActionParam.PrimitiveType<'integer'>;
+    readonly requestTimeoutMs: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly upstreamEndpoint: ActionParam.PrimitiveType<'string'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +133,7 @@ export namespace enableXrpcProxy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables or disables the XRPC proxy service and updates the rate limit configuration.
+     * Activates the XRPC proxy service for AT Protocol request mediation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enableXrpcProxy.Params,
@@ -132,29 +148,31 @@ export namespace enableXrpcProxy {
 }
 
 /**
- * Enables or disables the XRPC proxy service and updates the rate limit configuration.
+ * Activates the XRPC proxy service for AT Protocol request mediation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} allowedMethods
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProxyEnabled]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheckAt]
- * @param {ActionParam.PrimitiveType<"string">} proxyEndpoint
- * @param {ActionParam.PrimitiveType<"integer">} rateLimitPerMinute
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} proxyEnabled
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} requestTimeoutMs
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} upstreamEndpoint
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enableXrpcProxy extends ActionDefinition<enableXrpcProxy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enableXrpcProxy';
-    description: 'Enables or disables the XRPC proxy service and updates the rate limit configuration.';
+    description: 'Activates the XRPC proxy service for AT Protocol request mediation.';
     displayName: 'Enable XRPC Proxy';
     modifiedEntities: {
       XrpcProxyService: {

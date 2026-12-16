@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-port-v1",
   "ontologyApiName": "cloudItonamiAppItonamiPort",
-  "ontologySha256": "6e37bfc905de89a141549f5baefab727657a9f60996e38c34fb03840a8b28842",
-  "ontologyMetadataSha256": "bc6ab9d1cebba4b78f991b0b6991d9f824a1dd694b0e75bb748001a8ac2dc851",
-  "sdkTreeSha256": "dde877925d3f734e080da2b998a982c426111132753074c925bd1604c37cec71",
-  "fileCount": 20,
+  "ontologySha256": "1ded100961d2f143c17fa377425d3ab63ff5df020ae0adc8c41d31d56bed3b72",
+  "ontologyMetadataSha256": "4d96e8fc66159313b1a0069f8cffd85b94df6a6c15251dce512a75e5f5e6e14b",
+  "sdkTreeSha256": "a028ba27b5e5cc6b5cf1e6e22a80391610c9aa3297f94e16252794a9d130e258",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "1db3818f483019a5bcbd3710272c6af045596c8f3e160984aad7fda073bce568"
+      "sha256": "1f423d1c64a78bc235e1ba62e3303a841a6c69cce5d78f83d34ec71d46eef5b7"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "75f6615507573d1dbfa5ad690cc04d567dc11cb4d6c50b613a6633c2c9883c84"
+      "sha256": "81e4742f34d13e5c5e760d76c22f7a49f07f5b3e1e73d86c004ad2c7daae3e54"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/approveOperatorRunbook.ts",
-      "sha256": "e7a6d753535400d198e99129b47811b056d2f00c9bea540273bd3b7493373151"
+      "sha256": "35bd0e02113edd53b3c7719225a25d4b9ad7e09e9d3d871a29fb46427415f6bd"
     },
     {
       "path": "sdk/ontology/actions/compileClojurescriptBuild.ts",
-      "sha256": "691c65d467d0c899694bc0ba2b723941723f8fdb4a75e70461b6156e0dcfc66b"
+      "sha256": "bbf1817e76b9320a124cb8721b2c00398c1b0d3bdef1da84191a53d55ab93d1d"
     },
     {
       "path": "sdk/ontology/actions/deployToEnvironment.ts",
-      "sha256": "4565aa57332da7953b25d5c5d0821a78b495b415e5aea25f92d4b1f89e7ca450"
+      "sha256": "a1f4278462f1861bc792747225e464631eebe64ff1f44ab59ae0608efcb46215"
     },
     {
       "path": "sdk/ontology/actions/enableXrpcProxy.ts",
-      "sha256": "9aa710d92a349a1c8f8868e4ce18708c8e2b7cbae17e06fdb9d443aac5463863"
+      "sha256": "1e2f43c5b10cf662692d890e10ba96d123d38b9f90621051890a0027a9462eb3"
     },
     {
       "path": "sdk/ontology/actions/provisionPortInfra.ts",
-      "sha256": "3071d558210cba06b5da2cba68996cb29c0207df2988e397e89c8150d2671452"
+      "sha256": "3af953d9ddf6517a2566f62ba6388f23ff9547ab6ff6d1f6a8695fe832e3f959"
     },
     {
       "path": "sdk/ontology/actions/validateKotobaSpec.ts",
-      "sha256": "0bd382c0b406154f8756e3ca04f6de7c104987350a7ec1acb905f4f60c9970c2"
+      "sha256": "e9ce30ab55b7d8dbb776f6685ae24a721c99ed9a0fef9928b0b777380cebd464"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "a4223105a00a24291142b89d4c4a01b0365a2b1f280e426db2298f2add4b456b"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "ab26431c342ad4acc19fea9cfa2cd87dd97afc8b1bc57d41ef566e890b641d67"
+      "sha256": "7caf4c02a0bebad47d78d72bf15893eb224cca87e26986ef8cb055e1dbee9d9b"
     },
     {
       "path": "sdk/ontology/objects/ClojureScriptBuild.ts",
-      "sha256": "f960e5231f615ec283c801225088013f9521ba3ea030c52bb0971e127f5c645c"
+      "sha256": "2b5a1130b991910e824349b601eafaadca407f43b5fa65ee8573fbf6a5b4ef9d"
     },
     {
       "path": "sdk/ontology/objects/DeploymentEnvironment.ts",
-      "sha256": "5448497fd05c99810ee1b5b0e7b3b1d5083ef994f833e653fbfbba7e1e37bc8a"
+      "sha256": "2f7af892428eadcdcc31e7a20bf47c85e10cb340d995ed60a28674e2a86db96e"
     },
     {
       "path": "sdk/ontology/objects/KotobaSpec.ts",
-      "sha256": "5caa33624fa728f45e038b2661a6a83996be67ff5a9c820652e3b91e50eb1956"
+      "sha256": "c7b328ed30a50a04a80ca43be0e2e9f629271686ce42045b5bf45e3dd16a1602"
     },
     {
       "path": "sdk/ontology/objects/OperatorRunbook.ts",
-      "sha256": "e1cbdd254b0f26548adf79a6d2b5892619c6cfe23a2b708b7c1111d5d01d2183"
+      "sha256": "842929ad9655c0771acccca472fbbfc2a47adcab155e43aa2e1684a5b552fe78"
     },
     {
       "path": "sdk/ontology/objects/PortInfrastructure.ts",
-      "sha256": "855d15ea21d3df2e85154edb694696817d3ef6eb6ba5d9b19f8ee7adedd0eccf"
+      "sha256": "079e59b717e147357ccb3286539f1413e841f601dc8075b5c506490c752cdae6"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "951b8d903e3529469f49c0c98cc5847c7881fec8d4cfecde3e563c0ae48d927d"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "ecc15557d1ec899938c13508415482f088534d93150a2e819e83cf3f8d66622e"
     },
     {
       "path": "sdk/ontology/objects/XrpcProxyService.ts",
-      "sha256": "4f9cf625595aec3433c11ab32d60c04c983b47090990be8753ab4611ff61e7b5"
+      "sha256": "d1a18589818e420c08e3e985737439dc2ff8c731d14579205e03d42896a76b9b"
     },
     {
       "path": "sdk/ontology/queries.ts",
