@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-port under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,45 +128,22 @@ export const objPortInfrastructure = defineObject({
   apiName: "PortInfrastructure",
   displayName: "Port Infrastructure",
   pluralDisplayName: "Port Infrastructures",
-  description: "Represents the foundational infrastructure layer for the Itonami port application, including compute, storage, and networking resources.",
+  description: "Represents the provisioned cloud infrastructure backing the Itonami port application, including Wrangler workers, KV namespaces, and networking.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    infraTier: str(),
+    wranglerWorkerName: str(),
+    provisionedAt: ts(),
     regionCode: str(),
-    capacityUnits: int(),
-    isActive: bool(),
-    lastProvisionedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objXrpcProxyService = defineObject({
-  apiName: "XrpcProxyService",
-  displayName: "XRPC Proxy Service",
-  pluralDisplayName: "XRPC Proxy Services",
-  description: "Represents the XRPC proxy layer that mediates AT Protocol API calls for the Itonami port application.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    proxyEndpoint: str(),
-    allowedMethods: str(),
-    rateLimitPerMinute: int(),
-    isProxyEnabled: bool(),
-    lastHealthCheckAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +153,23 @@ export const objClojureScriptBuild = defineObject({
   apiName: "ClojureScriptBuild",
   displayName: "ClojureScript Build",
   pluralDisplayName: "ClojureScript Builds",
-  description: "Represents a ClojureScript build artifact produced by shadow-cljs for the Itonami port frontend.",
+  description: "Tracks a compiled ClojureScript artifact produced by shadow-cljs for the port frontend.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    buildId: str(),
-    outputFormat: str(),
-    bundleSizeBytes: int(),
-    isProduction: bool(),
+    buildDigest: str(),
     compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    buildSucceeded: bool(),
+    bundleSizeBytes: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +179,49 @@ export const objDeploymentEnvironment = defineObject({
   apiName: "DeploymentEnvironment",
   displayName: "Deployment Environment",
   pluralDisplayName: "Deployment Environments",
-  description: "Represents a deployment environment (dev, staging, production) managed via Wrangler for the Itonami port application.",
+  description: "Represents a target environment (dev, staging, production) where the port application is deployed.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     environmentName: str(),
-    wranglerAccount: str(),
-    workerName: str(),
-    isLive: bool(),
+    isActive: bool(),
     lastDeployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    maxConcurrentRuns: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objXrpcProxyService = defineObject({
+  apiName: "XrpcProxyService",
+  displayName: "XRPC Proxy Service",
+  pluralDisplayName: "XRPC Proxy Services",
+  description: "Represents the XRPC proxy layer that mediates AT Protocol calls from the port frontend.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    proxyEnabled: bool(),
+    upstreamEndpoint: str(),
+    requestTimeoutMs: int(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,22 +229,25 @@ export const objDeploymentEnvironment = defineObject({
 
 export const objKotobaSpec = defineObject({
   apiName: "KotobaSpec",
-  displayName: "Kotoba Specification",
-  pluralDisplayName: "Kotoba Specifications",
-  description: "Represents a Kotoba S-form specification artifact used to define domain governance and ontology constraints for the Itonami port application.",
+  displayName: "Kotoba S-form Specification",
+  pluralDisplayName: "Kotoba S-form Specifications",
+  description: "Encapsulates the Kotoba S-form ontology specification (OaC) governing domain governance artifacts.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    specVersion: str(),
-    conceptCount: int(),
-    isLocked: bool(),
+    specDigest: str(),
+    validationPassed: bool(),
     validatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,38 +257,41 @@ export const objOperatorRunbook = defineObject({
   apiName: "OperatorRunbook",
   displayName: "Operator Runbook",
   pluralDisplayName: "Operator Runbooks",
-  description: "Represents an operator-facing runbook document providing operational procedures for the Itonami port platform.",
+  description: "Documents the approved operational procedures for managing the port infrastructure lifecycle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     runbookTitle: str(),
-    procedureCount: int(),
+    approvedBy: str(),
+    approvedAt: ts(),
     isApproved: bool(),
-    lastReviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkHostsXrpcProxy = defineLink({
-  apiName: "hostsXrpcProxy",
+export const linkHostsClojureScriptBuild = defineLink({
+  apiName: "hostsClojureScriptBuild",
   one: {
     object: objPortInfrastructure,
     metadata: {
-      apiName: "hostedProxyServices",
-      displayName: "hostedProxyServices",
-      pluralDisplayName: "hostedProxyServices",
+      apiName: "builds",
+      displayName: "builds",
+      pluralDisplayName: "builds",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objXrpcProxyService,
+    object: objClojureScriptBuild,
     metadata: {
       apiName: "hostingInfrastructure",
       displayName: "hostingInfrastructure",
@@ -268,6 +325,29 @@ export const linkDeploysToEnvironment = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkRoutesThroughProxy = defineLink({
+  apiName: "routesThroughProxy",
+  one: {
+    object: objPortInfrastructure,
+    metadata: {
+      apiName: "proxyServices",
+      displayName: "proxyServices",
+      pluralDisplayName: "proxyServices",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objXrpcProxyService,
+    metadata: {
+      apiName: "routingInfrastructure",
+      displayName: "routingInfrastructure",
+      pluralDisplayName: "routingInfrastructure",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
 export const linkGovernedByKotobaSpec = defineLink({
   apiName: "governedByKotobaSpec",
   one: {
@@ -282,9 +362,9 @@ export const linkGovernedByKotobaSpec = defineLink({
   toMany: {
     object: objKotobaSpec,
     metadata: {
-      apiName: "governedInfrastructures",
-      displayName: "governedInfrastructures",
-      pluralDisplayName: "governedInfrastructures",
+      apiName: "governedArtifacts",
+      displayName: "governedArtifacts",
+      pluralDisplayName: "governedArtifacts",
       visibility: "NORMAL",
     },
   },
@@ -296,9 +376,9 @@ export const linkDocumentedByRunbook = defineLink({
   one: {
     object: objDeploymentEnvironment,
     metadata: {
-      apiName: "associatedRunbooks",
-      displayName: "associatedRunbooks",
-      pluralDisplayName: "associatedRunbooks",
+      apiName: "runbooks",
+      displayName: "runbooks",
+      pluralDisplayName: "runbooks",
       visibility: "NORMAL",
     },
   },
@@ -314,59 +394,63 @@ export const linkDocumentedByRunbook = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProxiesForBuild = defineLink({
-  apiName: "proxiesForBuild",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "portInfraP0rt7890ToRepositoryAnchor",
   one: {
-    object: objXrpcProxyService,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "servedBuilds",
-      displayName: "servedBuilds",
-      pluralDisplayName: "servedBuilds",
+      apiName: "portInfraP0rt7890GovernedRecords",
+      displayName: "portInfraP0rt7890GovernedRecords",
+      pluralDisplayName: "portInfraP0rt7890GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objClojureScriptBuild,
+    object: objPortInfrastructure,
     metadata: {
-      apiName: "proxyingService",
-      displayName: "proxyingService",
-      pluralDisplayName: "proxyingService",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "portInfraP0rt7890ToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "portInfraP0rt7890DomainItems",
+      displayName: "portInfraP0rt7890DomainItems",
+      pluralDisplayName: "portInfraP0rt7890DomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPortInfrastructure,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionProvisionPortInfra = defineCreateObjectAction({
   objectType: objPortInfrastructure,
   apiName: "provision-port-infra",
   displayName: "Provision Port Infrastructure",
-  description: "Provisions a new port infrastructure resource with specified tier, region, and capacity allocations.",
+  description: "Provisions new cloud infrastructure for the Itonami port application, creating Wrangler workers and KV namespaces.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    infraTier: reqStr(),
+    wranglerWorkerName: reqStr(),
+    provisionedAt: reqTs(),
     regionCode: reqStr(),
-    capacityUnits: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEnableXrpcProxy = defineCreateObjectAction({
-  objectType: objXrpcProxyService,
-  apiName: "enable-xrpc-proxy",
-  displayName: "Enable XRPC Proxy",
-  description: "Enables or disables the XRPC proxy service and updates the rate limit configuration.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    proxyEndpoint: reqStr(),
-    allowedMethods: reqStr(),
-    rateLimitPerMinute: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,13 +463,13 @@ export const actionCompileClojurescriptBuild = defineCreateObjectAction({
   objectType: objClojureScriptBuild,
   apiName: "compile-clojurescript-build",
   displayName: "Compile ClojureScript Build",
-  description: "Triggers a shadow-cljs compilation for the Itonami port frontend and records the build artifact.",
+  description: "Triggers a shadow-cljs compilation for the port frontend and records the build artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    buildId: reqStr(),
-    outputFormat: reqStr(),
-    bundleSizeBytes: reqInt(),
+    buildDigest: reqStr(),
+    compiledAt: reqTs(),
+    buildSucceeded: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +482,32 @@ export const actionDeployToEnvironment = defineCreateObjectAction({
   objectType: objDeploymentEnvironment,
   apiName: "deploy-to-environment",
   displayName: "Deploy to Environment",
-  description: "Initiates a deployment of the latest ClojureScript build to the specified Wrangler environment.",
+  description: "Deploys a compiled ClojureScript build to the specified target environment.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     environmentName: reqStr(),
-    wranglerAccount: reqStr(),
-    workerName: reqStr(),
+    isActive: reqBool(),
+    lastDeployedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEnableXrpcProxy = defineCreateObjectAction({
+  objectType: objXrpcProxyService,
+  apiName: "enable-xrpc-proxy",
+  displayName: "Enable XRPC Proxy",
+  description: "Activates the XRPC proxy service for AT Protocol request mediation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    proxyEnabled: reqBool(),
+    upstreamEndpoint: reqStr(),
+    requestTimeoutMs: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,14 +519,14 @@ export const actionDeployToEnvironment = defineCreateObjectAction({
 export const actionValidateKotobaSpec = defineCreateObjectAction({
   objectType: objKotobaSpec,
   apiName: "validate-kotoba-spec",
-  displayName: "Validate Kotoba Specification",
-  description: "Runs validation checks on the Kotoba S-form specification and updates the validatedAt timestamp.",
+  displayName: "Validate Kotoba Spec",
+  description: "Runs Kotoba S-form validation against the OaC specification and records the result.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    specVersion: reqStr(),
-    conceptCount: reqInt(),
-    isLocked: reqBool(),
+    specDigest: reqStr(),
+    validationPassed: reqBool(),
+    validatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -436,13 +539,13 @@ export const actionApproveOperatorRunbook = defineCreateObjectAction({
   objectType: objOperatorRunbook,
   apiName: "approve-operator-runbook",
   displayName: "Approve Operator Runbook",
-  description: "Marks an operator runbook as approved for operational use and records the approval timestamp.",
+  description: "Approves an operator runbook for use in production deployment procedures.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     runbookTitle: reqStr(),
-    procedureCount: reqInt(),
-    isApproved: reqBool(),
+    approvedBy: reqStr(),
+    approvedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

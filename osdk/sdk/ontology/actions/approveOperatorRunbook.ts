@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveOperatorRunbook {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvedAt: {
+      displayName: 'ApprovedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    approvedBy: {
+      displayName: 'ApprovedBy';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,20 +62,20 @@ export namespace approveOperatorRunbook {
     isApproved: {
       displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastReviewedAt: {
-      displayName: 'LastReviewedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    procedureCount: {
-      displayName: 'ProcedureCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     runbookTitle: {
       displayName: 'RunbookTitle';
@@ -80,9 +98,15 @@ export namespace approveOperatorRunbook {
   };
 
   /**
-   * Marks an operator runbook as approved for operational use and records the approval timestamp.
+   * Approves an operator runbook for use in production deployment procedures.
    */
   export interface Params {
+    readonly approvedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly approvedBy: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,11 +117,11 @@ export namespace approveOperatorRunbook {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastReviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly procedureCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly runbookTitle: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace approveOperatorRunbook {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an operator runbook as approved for operational use and records the approval timestamp.
+     * Approves an operator runbook for use in production deployment procedures.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveOperatorRunbook.Params,
@@ -124,20 +148,23 @@ export namespace approveOperatorRunbook {
 }
 
 /**
- * Marks an operator runbook as approved for operational use and records the approval timestamp.
+ * Approves an operator runbook for use in production deployment procedures.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} approvedAt
+ * @param {ActionParam.PrimitiveType<"string">} approvedBy
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isApproved
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedAt]
- * @param {ActionParam.PrimitiveType<"integer">} procedureCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} runbookTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace approveOperatorRunbook {
 export interface approveOperatorRunbook extends ActionDefinition<approveOperatorRunbook.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveOperatorRunbook';
-    description: 'Marks an operator runbook as approved for operational use and records the approval timestamp.';
+    description: 'Approves an operator runbook for use in production deployment procedures.';
     displayName: 'Approve Operator Runbook';
     modifiedEntities: {
       OperatorRunbook: {

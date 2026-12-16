@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace provisionPortInfra {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capacityUnits: {
-      displayName: 'CapacityUnits';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,28 +47,28 @@ export namespace provisionPortInfra {
       nullable: false;
       type: 'string';
     };
-    infraTier: {
-      displayName: 'InfraTier';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastProvisionedAt: {
-      displayName: 'LastProvisionedAt';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     regionCode: {
       displayName: 'RegionCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,13 +83,19 @@ export namespace provisionPortInfra {
       nullable: false;
       type: 'string';
     };
+    wranglerWorkerName: {
+      displayName: 'WranglerWorkerName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Provisions a new port infrastructure resource with specified tier, region, and capacity allocations.
+   * Provisions new cloud infrastructure for the Itonami port application, creating Wrangler workers and KV namespaces.
    */
   export interface Params {
-    readonly capacityUnits: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +107,25 @@ export namespace provisionPortInfra {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly infraTier: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly lastProvisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly provisionedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly regionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wranglerWorkerName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Provisions a new port infrastructure resource with specified tier, region, and capacity allocations.
+     * Provisions new cloud infrastructure for the Itonami port application, creating Wrangler workers and KV namespaces.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: provisionPortInfra.Params,
@@ -132,29 +140,30 @@ export namespace provisionPortInfra {
 }
 
 /**
- * Provisions a new port infrastructure resource with specified tier, region, and capacity allocations.
+ * Provisions new cloud infrastructure for the Itonami port application, creating Wrangler workers and KV namespaces.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} capacityUnits
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} infraTier
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastProvisionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} provisionedAt
  * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} wranglerWorkerName
  */
 export interface provisionPortInfra extends ActionDefinition<provisionPortInfra.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'provisionPortInfra';
-    description: 'Provisions a new port infrastructure resource with specified tier, region, and capacity allocations.';
+    description: 'Provisions new cloud infrastructure for the Itonami port application, creating Wrangler workers and KV namespaces.';
     displayName: 'Provision Port Infrastructure';
     modifiedEntities: {
       PortInfrastructure: {

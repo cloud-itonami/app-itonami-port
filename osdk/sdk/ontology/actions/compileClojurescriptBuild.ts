@@ -11,22 +11,34 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace compileClojurescriptBuild {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildId: {
-      displayName: 'BuildId';
+    buildDigest: {
+      displayName: 'BuildDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    buildSucceeded: {
+      displayName: 'BuildSucceeded';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     bundleSizeBytes: {
       displayName: 'BundleSizeBytes';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     compiledAt: {
       displayName: 'CompiledAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -59,16 +71,16 @@ export namespace compileClojurescriptBuild {
       nullable: false;
       type: 'string';
     };
-    isProduction: {
-      displayName: 'IsProduction';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    outputFormat: {
-      displayName: 'OutputFormat';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +98,18 @@ export namespace compileClojurescriptBuild {
   };
 
   /**
-   * Triggers a shadow-cljs compilation for the Itonami port frontend and records the build artifact.
+   * Triggers a shadow-cljs compilation for the port frontend and records the build artifact.
    */
   export interface Params {
-    readonly buildId: ActionParam.PrimitiveType<'string'>;
+    readonly buildDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly bundleSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly buildSucceeded: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly bundleSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compiledAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +121,9 @@ export namespace compileClojurescriptBuild {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isProduction?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly outputFormat: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace compileClojurescriptBuild {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a shadow-cljs compilation for the Itonami port frontend and records the build artifact.
+     * Triggers a shadow-cljs compilation for the port frontend and records the build artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: compileClojurescriptBuild.Params,
@@ -132,29 +148,31 @@ export namespace compileClojurescriptBuild {
 }
 
 /**
- * Triggers a shadow-cljs compilation for the Itonami port frontend and records the build artifact.
+ * Triggers a shadow-cljs compilation for the port frontend and records the build artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildId
- * @param {ActionParam.PrimitiveType<"integer">} bundleSizeBytes
- * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
+ * @param {ActionParam.PrimitiveType<"string">} buildDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} buildSucceeded
+ * @param {ActionParam.PrimitiveType<"integer">} [bundleSizeBytes]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} compiledAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProduction]
- * @param {ActionParam.PrimitiveType<"string">} outputFormat
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface compileClojurescriptBuild extends ActionDefinition<compileClojurescriptBuild.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'compileClojurescriptBuild';
-    description: 'Triggers a shadow-cljs compilation for the Itonami port frontend and records the build artifact.';
+    description: 'Triggers a shadow-cljs compilation for the port frontend and records the build artifact.';
     displayName: 'Compile ClojureScript Build';
     modifiedEntities: {
       ClojureScriptBuild: {

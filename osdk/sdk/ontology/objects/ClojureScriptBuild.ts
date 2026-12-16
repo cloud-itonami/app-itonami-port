@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { PortInfrastructure } from './PortInfrastructure.js';
 import type { DeploymentEnvironment } from './DeploymentEnvironment.js';
-import type { XrpcProxyService } from './XrpcProxyService.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +18,23 @@ import type {
 
 export namespace ClojureScriptBuild {
   export type PropertyKeys =
-    | 'buildId'
+    | 'buildDigest'
+    | 'buildSucceeded'
     | 'bundleSizeBytes'
+    | 'canonicalTargetId'
     | 'compiledAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProduction'
-    | 'outputFormat'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proxyingService: $SingleLinkAccessor<XrpcProxyService>;
+    readonly hostingInfrastructure: $SingleLinkAccessor<PortInfrastructure>;
     readonly targetEnvironments: DeploymentEnvironment.ObjectSet;
   }
 
@@ -40,15 +42,27 @@ export namespace ClojureScriptBuild {
     /**
      *   property status: active
      *
-     *   display name: 'BuildId'
+     *   display name: 'BuildDigest'
      */
-    readonly buildId: $PropType['string'] | undefined;
+    readonly buildDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BuildSucceeded'
+     */
+    readonly buildSucceeded: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'BundleSizeBytes'
      */
     readonly bundleSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +102,15 @@ export namespace ClojureScriptBuild {
     /**
      *   property status: active
      *
-     *   display name: 'IsProduction'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isProduction: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputFormat'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly outputFormat: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface ClojureScriptBuild extends $ObjectTypeDefinition {
     strictProps: ClojureScriptBuild.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClojureScriptBuild';
-    description: 'Represents a ClojureScript build artifact produced by shadow-cljs for the Itonami port frontend.';
+    description: 'Tracks a compiled ClojureScript artifact produced by shadow-cljs for the port frontend.';
     displayName: 'ClojureScript Build';
     icon: {
       type: 'blueprint';
@@ -148,13 +162,13 @@ export interface ClojureScriptBuild extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proxyingService: $ObjectMetadata.Link<XrpcProxyService, false>;
+      hostingInfrastructure: $ObjectMetadata.Link<PortInfrastructure, false>;
       targetEnvironments: $ObjectMetadata.Link<DeploymentEnvironment, true>;
     };
     pluralDisplayName: '';
@@ -164,15 +178,27 @@ export interface ClojureScriptBuild extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildId'
+       *   display name: 'BuildDigest'
        */
-      buildId: $PropertyDef<'string', 'nullable', 'single'>;
+      buildDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BuildSucceeded'
+       */
+      buildSucceeded: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'BundleSizeBytes'
        */
       bundleSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +238,15 @@ export interface ClojureScriptBuild extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProduction'
+       *   display name: 'OntologyVerificationState'
        */
-      isProduction: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputFormat'
+       *   display name: 'RepositoryAnchorId'
        */
-      outputFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

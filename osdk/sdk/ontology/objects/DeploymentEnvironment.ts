@@ -18,25 +18,33 @@ import type {
 
 export namespace DeploymentEnvironment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'environmentName'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLive'
+    | 'isActive'
     | 'lastDeployedAt'
+    | 'maxConcurrentRuns'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workerName'
-    | 'wranglerAccount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly associatedRunbooks: OperatorRunbook.ObjectSet;
     readonly deployedBuilds: $SingleLinkAccessor<ClojureScriptBuild>;
+    readonly runbooks: OperatorRunbook.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +84,33 @@ export namespace DeploymentEnvironment {
     /**
      *   property status: active
      *
-     *   display name: 'IsLive'
+     *   display name: 'IsActive'
      */
-    readonly isLive: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LastDeployedAt'
      */
     readonly lastDeployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxConcurrentRuns'
+     */
+    readonly maxConcurrentRuns: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,18 +123,6 @@ export namespace DeploymentEnvironment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkerName'
-     */
-    readonly workerName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WranglerAccount'
-     */
-    readonly wranglerAccount: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +153,7 @@ export interface DeploymentEnvironment extends $ObjectTypeDefinition {
     strictProps: DeploymentEnvironment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeploymentEnvironment';
-    description: 'Represents a deployment environment (dev, staging, production) managed via Wrangler for the Itonami port application.';
+    description: 'Represents a target environment (dev, staging, production) where the port application is deployed.';
     displayName: 'Deployment Environment';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface DeploymentEnvironment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      associatedRunbooks: $ObjectMetadata.Link<OperatorRunbook, true>;
       deployedBuilds: $ObjectMetadata.Link<ClojureScriptBuild, false>;
+      runbooks: $ObjectMetadata.Link<OperatorRunbook, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +220,33 @@ export interface DeploymentEnvironment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLive'
+       *   display name: 'IsActive'
        */
-      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LastDeployedAt'
        */
       lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxConcurrentRuns'
+       */
+      maxConcurrentRuns: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,18 +259,6 @@ export interface DeploymentEnvironment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkerName'
-       */
-      workerName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WranglerAccount'
-       */
-      wranglerAccount: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DeploymentEnvironment';
     status: 'ACTIVE';
